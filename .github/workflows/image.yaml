@@ -37,7 +37,7 @@ jobs:
       - name: Build and push container image
         run: |
           # Temporary: push to 'tasato' group until an official organization becomes available
-          mvn --batch-mode --no-transfer-progress package -pl server -DskipTests \
+          mvn --batch-mode --no-transfer-progress package -pl server -am -DskipTests \
             -Dquarkus.container-image.build=true \
             -Dquarkus.container-image.push=true \
             -Dquarkus.container-image.group=tasato \

@@ -249,13 +249,13 @@ mvn clean install
 Build the container image locally:
 
 ```console
-mvn package -pl server -DskipTests -Dquarkus.container-image.build=true
+mvn package -pl server -am -DskipTests -Dquarkus.container-image.build=true
 ```
 
 Build and push a multi-platform image (as done in [`image.yaml`](.github/workflows/image.yaml)):
 
 ```console
-mvn package -pl server -DskipTests \
+mvn package -pl server -am -DskipTests \
   -Dquarkus.container-image.build=true \
   -Dquarkus.container-image.push=true \
   -Dquarkus.container-image.group=<group> \
