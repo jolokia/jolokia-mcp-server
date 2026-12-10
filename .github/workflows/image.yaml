@@ -1,0 +1,47 @@
+name: Image
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+    paths-ignore:
+      - "**.md"
+
+permissions:
+  contents: read
+
+jobs:
+  build-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6.3.0
+        with:
+          java-version: 17
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Determine tag
+        id: tag
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            echo "tag=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+          else
+            echo "tag=latest" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Build and push container image
+        run: |
+          # Temporary: push to 'tasato' group until an official organization becomes available
+          mvn --batch-mode --no-transfer-progress package -pl server -DskipTests \
+            -Dquarkus.container-image.build=true \
+            -Dquarkus.container-image.push=true \
+            -Dquarkus.container-image.group=tasato \
+            -Dquarkus.container-image.tag=${{ steps.tag.outputs.tag }} \
+            -Dquarkus.container-image.username="${{ secrets.QUAY_USERNAME }}" \
+            -Dquarkus.container-image.password="${{ secrets.QUAY_ROBOT_TOKEN }}" \
+            -Dquarkus.jib.platforms=linux/amd64,linux/arm64

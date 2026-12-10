@@ -128,6 +128,29 @@ Or if you prefer using [JBang](https://www.jbang.dev/) (no need for downloading 
 }
 ```
 
+Or using a container image (Docker / Podman):
+
+> [!NOTE]
+> The container image is temporarily hosted under `quay.io/tasato/` until an official organization becomes available.
+
+```json
+{
+  "mcpServers": {
+    "jolokia": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "JOLOKIA_MCP_URL=http://host.docker.internal:8778/jolokia",
+        "quay.io/tasato/jolokia-mcp-server:latest"
+      ]
+    }
+  }
+}
+```
+
 ### JVM Agent
 
 Download the MCP server javaagent jar:
@@ -166,6 +189,20 @@ Using JBang, you can directly run it with the Maven GAV (`org.jolokia.mcp:joloki
 
 ```console
 jbang org.jolokia.mcp:jolokia-mcp-server:0.6.2:runner
+```
+
+### Container (Docker / Podman)
+
+Run with stdio transport:
+
+```console
+docker run -i --rm -e JOLOKIA_MCP_URL=http://host.docker.internal:8778/jolokia quay.io/tasato/jolokia-mcp-server
+```
+
+Run with HTTP transport:
+
+```console
+docker run -d --rm -p 8080:8080 -e JOLOKIA_MCP_URL=http://<target-host>:8778/jolokia quay.io/tasato/jolokia-mcp-server --http
 ```
 
 ### HTTP Transport

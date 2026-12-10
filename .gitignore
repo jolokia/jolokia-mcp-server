@@ -2,6 +2,7 @@
 !.gitignore
 !.editorconfig
 !.dockerignore
+!.github
 
 # Maven
 target/
