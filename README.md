@@ -191,6 +191,16 @@ Using JBang, you can directly run it with the Maven GAV (`org.jolokia.mcp:joloki
 jbang org.jolokia.mcp:jolokia-mcp-server:0.6.2:runner
 ```
 
+### HTTP Transport
+
+By default, this MCP server runs with stdio transport. To switch it to HTTP transport, use the `--http` option:
+
+```console
+java -jar jolokia-mcp-server-0.6.2-runner.jar --http
+```
+
+The HTTP transport endpoint by default launches at <http://localhost:8080/mcp>.
+
 ### Container (Docker / Podman)
 
 Run with stdio transport:
@@ -204,16 +214,6 @@ Run with HTTP transport:
 ```console
 docker run -d --rm -p 8080:8080 -e JOLOKIA_MCP_URL=http://<target-host>:8778/jolokia quay.io/tasato/jolokia-mcp-server --http
 ```
-
-### HTTP Transport
-
-By default, this MCP server runs with stdio transport. To switch it to HTTP transport, use the `--http` option:
-
-```console
-java -jar jolokia-mcp-server-0.6.2-runner.jar --http
-```
-
-The HTTP transport endpoint by default launches at <http://localhost:8080/mcp>.
 
 ## Config Options
 
@@ -234,8 +234,45 @@ The system properties that are relevant to the MCP server:
 | `jolokia.mcp.url` | `http://localhost:8778/jolokia` | Equivalent to the positional parameter |
 | `jolokia.mcp.preferred-http-method` | Not set | Preferred HTTP method for Jolokia requests (`GET` or `POST`) |
 
-## Build
+## Development
+
+### Build
+
+Build and install all modules:
 
 ```console
 mvn clean install
+```
+
+### Container image
+
+Build the container image locally:
+
+```console
+mvn package -pl server -DskipTests -Dquarkus.container-image.build=true
+```
+
+Build and push a multi-platform image (as done in [`image.yaml`](.github/workflows/image.yaml)):
+
+```console
+mvn package -pl server -DskipTests \
+  -Dquarkus.container-image.build=true \
+  -Dquarkus.container-image.push=true \
+  -Dquarkus.container-image.group=<group> \
+  -Dquarkus.container-image.tag=<tag> \
+  -Dquarkus.container-image.username=<username> \
+  -Dquarkus.container-image.password=<password> \
+  -Dquarkus.jib.platforms=linux/amd64,linux/arm64
+```
+
+### Development helpers
+
+The [`Makefile`](Makefile) provides helper targets for development:
+
+```console
+# Launch MCP Inspector (requires npm)
+make mcp-inspector
+
+# Run MCP CLI against the locally built runner jar (requires npm)
+make mcp-cli ARGS="http://localhost:8778/jolokia"
 ```
