@@ -28,8 +28,12 @@ class MBeanListCache {
     final long timestamp;
 
     MBeanListCache(List<String> mbeans) {
+        this(mbeans, System.currentTimeMillis());
+    }
+
+    MBeanListCache(List<String> mbeans, long timestamp) {
         this.mbeans = mbeans;
-        this.timestamp = System.currentTimeMillis();
+        this.timestamp = timestamp;
     }
 
     boolean isValid() {
