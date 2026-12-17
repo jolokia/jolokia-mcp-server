@@ -24,17 +24,26 @@ import java.net.ServerSocket;
 
 public class TestUtil {
 
+    private static final int MAX_PORT = 22500;
+
+    /**
+     * The next port to try. It advances on every call of {@link #getFreePort()} so that
+     * the same port is never handed out twice, even if it has not been bound yet.
+     */
+    private static int nextPort = 22332;
+
     private TestUtil() {
     }
 
     /**
-     * Get an arbitrary free port on the localhost
+     * Get an arbitrary free port on the localhost. Each call returns a port different from the previous ones.
      *
      * @return free port
-     * @throws IllegalArgumentException if no free port could be found
+     * @throws IllegalStateException if no free port could be found
      */
-    public static int getFreePort() throws IOException {
-        for (int port = 22332; port < 22500; port++) {
+    public static synchronized int getFreePort() throws IOException {
+        while (nextPort < MAX_PORT) {
+            int port = nextPort++;
             if (trySocket(port)) {
                 return port;
             }
