@@ -33,7 +33,7 @@ public class JolokiaMcpConfigSource implements ConfigSource {
     private static final String JOLOKIA_MCP_URL = "jolokia.mcp.url";
     private static final String JOLOKIA_MCP_PREFERRED_HTTP_METHOD = "jolokia.mcp.preferred-http-method";
 
-    private static final Map<String, String> configuration = new HashMap<>();
+    static final Map<String, String> configuration = new HashMap<>();
 
     public static void setup(String... args) {
         List<String> remains = Arrays.stream(args)
