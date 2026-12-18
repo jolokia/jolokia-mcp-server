@@ -1,6 +1,7 @@
 # Jolokia MCP Server
 
 [![Test](https://github.com/jolokia/jolokia-mcp-server/actions/workflows/test.yaml/badge.svg)](https://github.com/jolokia/jolokia-mcp-server/actions/workflows/test.yaml)
+[![E2E Test](https://github.com/jolokia/jolokia-mcp-server/actions/workflows/e2e.yaml/badge.svg)](https://github.com/jolokia/jolokia-mcp-server/actions/workflows/e2e.yaml)
 [![Maven Central: jolokia-mcp-server](https://img.shields.io/maven-central/v/org.jolokia.mcp/jolokia-mcp-server?label=jolokia-mcp-server)](https://central.sonatype.com/artifact/org.jolokia.mcp/jolokia-mcp-server)
 [![Maven Central: jolokia-mcp-agent-jvm](https://img.shields.io/maven-central/v/org.jolokia.mcp/jolokia-mcp-agent-jvm?label=jolokia-mcp-agent-jvm)](https://central.sonatype.com/artifact/org.jolokia.mcp/jolokia-mcp-agent-jvm)
 
@@ -277,3 +278,7 @@ make mcp-inspector
 # Run MCP CLI against the locally built runner jar (requires npm)
 make mcp-cli ARGS="http://localhost:8778/jolokia"
 ```
+
+### End-to-End Tests
+
+For instructions on running E2E integration tests locally, see [`it/README.md`](it/README.md).
