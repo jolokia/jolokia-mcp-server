@@ -130,9 +130,6 @@ Or if you prefer using [JBang](https://www.jbang.dev/) (no need for downloading 
 
 Or using a container image (Docker / Podman):
 
-> [!NOTE]
-> The container image is temporarily hosted under `quay.io/tasato/` until an official organization becomes available.
-
 ```json
 {
   "mcpServers": {
@@ -144,7 +141,7 @@ Or using a container image (Docker / Podman):
         "--rm",
         "-e",
         "JOLOKIA_MCP_URL=http://host.docker.internal:8778/jolokia",
-        "quay.io/tasato/jolokia-mcp-server:latest"
+        "quay.io/jolokia-org/jolokia-mcp-server:latest"
       ]
     }
   }
@@ -206,13 +203,13 @@ The HTTP transport endpoint by default launches at <http://localhost:8080/mcp>.
 Run with stdio transport:
 
 ```console
-docker run -i --rm -e JOLOKIA_MCP_URL=http://host.docker.internal:8778/jolokia quay.io/tasato/jolokia-mcp-server
+docker run -i --rm -e JOLOKIA_MCP_URL=http://host.docker.internal:8778/jolokia quay.io/jolokia-org/jolokia-mcp-server
 ```
 
 Run with HTTP transport:
 
 ```console
-docker run -d --rm -p 8080:8080 -e JOLOKIA_MCP_URL=http://<target-host>:8778/jolokia quay.io/tasato/jolokia-mcp-server --http
+docker run -d --rm -p 8080:8080 -e JOLOKIA_MCP_URL=http://<target-host>:8778/jolokia quay.io/jolokia-org/jolokia-mcp-server --http
 ```
 
 ## Config Options
@@ -249,13 +246,13 @@ mvn clean install
 Build the container image locally:
 
 ```console
-mvn package -pl server -am -DskipTests -Dquarkus.container-image.build=true
+mvn clean package -pl server -am -DskipTests -Dquarkus.container-image.build=true
 ```
 
 Build and push a multi-platform image (as done in [`image.yaml`](.github/workflows/image.yaml)):
 
 ```console
-mvn package -pl server -am -DskipTests \
+mvn clean package -pl server -am -DskipTests \
   -Dquarkus.container-image.build=true \
   -Dquarkus.container-image.push=true \
   -Dquarkus.container-image.group=<group> \
