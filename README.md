@@ -203,13 +203,17 @@ The HTTP transport endpoint by default launches at <http://localhost:8080/mcp>.
 Run with stdio transport:
 
 ```console
-docker run -i --rm -e JOLOKIA_MCP_URL=http://host.docker.internal:8778/jolokia quay.io/jolokia-org/jolokia-mcp-server
+docker run -i --rm \
+  -e JOLOKIA_MCP_URL=http://host.docker.internal:8778/jolokia \
+  quay.io/jolokia-org/jolokia-mcp-server
 ```
 
 Run with HTTP transport:
 
 ```console
-docker run -d --rm -p 8080:8080 -e JOLOKIA_MCP_URL=http://<target-host>:8778/jolokia quay.io/jolokia-org/jolokia-mcp-server --http
+docker run -d --rm -p 8080:8080 \
+  -e JOLOKIA_MCP_URL=http://<target-host>:8778/jolokia \
+  quay.io/jolokia-org/jolokia-mcp-server --http
 ```
 
 ## Config Options
