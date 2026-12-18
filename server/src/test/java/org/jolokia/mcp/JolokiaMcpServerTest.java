@@ -52,9 +52,8 @@ class JolokiaMcpServerTest {
         var response = mcpServer.listMBeans();
         assertFalse(response.isError());
         assertFalse(response.content().isEmpty());
-        assertTrue(response.content().stream()
-            .map(c -> ((TextContent) c).text())
-            .anyMatch(MEMORY::equals));
+        assertTrue(
+                response.content().stream().map(c -> ((TextContent) c).text()).anyMatch(MEMORY::equals));
     }
 
     @Test

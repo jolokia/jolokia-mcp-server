@@ -37,22 +37,20 @@ public class JolokiaMcpConfigSource implements ConfigSource {
 
     public static void setup(String... args) {
         List<String> remains = Arrays.stream(args)
-            .filter(arg -> {
-                if (arg.startsWith("--") || arg.startsWith("-D")) {
-                    String[] parts = arg.substring(2).split("=");
-                    if (parts.length == 2) {
-                        configuration.put(parts[0], parts[1]);
-                    } else {
-                        configuration.put(parts[0], "true");
+                .filter(arg -> {
+                    if (arg.startsWith("--") || arg.startsWith("-D")) {
+                        String[] parts = arg.substring(2).split("=");
+                        if (parts.length == 2) {
+                            configuration.put(parts[0], parts[1]);
+                        } else {
+                            configuration.put(parts[0], "true");
+                        }
+                        return false;
                     }
-                    return false;
-                }
-                return !arg.startsWith("-");
-            })
-            .toList();
-        remains.stream()
-            .findFirst()
-            .ifPresent(arg -> configuration.put(JOLOKIA_MCP_URL, arg));
+                    return !arg.startsWith("-");
+                })
+                .toList();
+        remains.stream().findFirst().ifPresent(arg -> configuration.put(JOLOKIA_MCP_URL, arg));
 
         // Set up options
         setupPort();

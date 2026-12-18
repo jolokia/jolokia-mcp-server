@@ -32,8 +32,7 @@ public class TestUtil {
      */
     private static int nextPort = 22332;
 
-    private TestUtil() {
-    }
+    private TestUtil() {}
 
     /**
      * Get an arbitrary free port on the localhost. Each call returns a port different from the previous ones.

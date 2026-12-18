@@ -76,8 +76,8 @@ public class JolokiaMcpServer {
 
     @Tool(description = "Read an attribute from a given MBean")
     ToolResponse readMBeanAttribute(
-        @ToolArg(description = "MBean name") String mbean,
-        @ToolArg(description = "Attribute name") String attribute) {
+            @ToolArg(description = "MBean name") String mbean,
+            @ToolArg(description = "Attribute name") String attribute) {
         try {
             Optional<Object> response = jolokiaService.read(mbean, attribute);
             return ToolResponse.success(response.orElse("null").toString());
@@ -89,9 +89,9 @@ public class JolokiaMcpServer {
 
     @Tool(description = "Set the value to an attribute of a given MBean")
     ToolResponse writeMBeanAttribute(
-        @ToolArg(description = "MBean name") String mbean,
-        @ToolArg(description = "Attribute name") String attribute,
-        @ToolArg(description = "Attribute value") Object value) {
+            @ToolArg(description = "MBean name") String mbean,
+            @ToolArg(description = "Attribute name") String attribute,
+            @ToolArg(description = "Attribute value") Object value) {
         try {
             Optional<Object> response = jolokiaService.write(mbean, attribute, value);
             return ToolResponse.success(response.orElse("null").toString());
@@ -103,9 +103,9 @@ public class JolokiaMcpServer {
 
     @Tool(description = "Execute an operation on a given MBean")
     ToolResponse executeMBeanOperation(
-        @ToolArg(description = "MBean name") String mbean,
-        @ToolArg(description = "Operation name") String operation,
-        @ToolArg(description = "Arguments") Object... args) {
+            @ToolArg(description = "MBean name") String mbean,
+            @ToolArg(description = "Operation name") String operation,
+            @ToolArg(description = "Arguments") Object... args) {
         try {
             Optional<Object> response = jolokiaService.exec(mbean, operation, args);
             return ToolResponse.success(response.orElse("null").toString());
@@ -115,4 +115,3 @@ public class JolokiaMcpServer {
         }
     }
 }
-

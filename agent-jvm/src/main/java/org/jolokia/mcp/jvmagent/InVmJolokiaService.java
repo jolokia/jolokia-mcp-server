@@ -71,12 +71,13 @@ public class InVmJolokiaService implements JolokiaService {
         addJolokiaId(defaultConfig);
         Configuration config = new StaticConfiguration(defaultConfig);
         LogHandler log = createLogHandler(
-            config.getConfig(ConfigKey.LOGHANDLER_CLASS),
-            config.getConfig(ConfigKey.LOGHANDLER_NAME),
-            Boolean.parseBoolean(config.getConfig(ConfigKey.DEBUG)));
+                config.getConfig(ConfigKey.LOGHANDLER_CLASS),
+                config.getConfig(ConfigKey.LOGHANDLER_NAME),
+                Boolean.parseBoolean(config.getConfig(ConfigKey.DEBUG)));
         Restrictor restrictor = RestrictorFactory.createRestrictor(config, log);
         ServerDetectorLookup lookup = new CachingServerDetectorLookup(new ClasspathServerDetectorLookup());
-        JolokiaServiceManager serviceManager = JolokiaServiceManagerFactory.createJolokiaServiceManager(config, log, restrictor, lookup);
+        JolokiaServiceManager serviceManager =
+                JolokiaServiceManagerFactory.createJolokiaServiceManager(config, log, restrictor, lookup);
 
         // loader used to load services - may be configured by one of the detectors
         ClassLoader loader = LocalServiceFactory.class.getClassLoader();
@@ -108,8 +109,7 @@ public class InVmJolokiaService implements JolokiaService {
             props.forEach((key, value) -> ret.put((String) key, (String) value));
         } catch (IOException e) {
             throw new IllegalArgumentException(
-                "jolokia: Cannot load properties %s : %s".formatted(DEFAULT_JOLOKIA_AGENT_PROPERTIES, e),
-                e);
+                    "jolokia: Cannot load properties %s : %s".formatted(DEFAULT_JOLOKIA_AGENT_PROPERTIES, e), e);
         }
         return ret;
     }
@@ -131,9 +131,9 @@ public class InVmJolokiaService implements JolokiaService {
         JSONObject domains = (JSONObject) response.get("value");
         LOG.debug("listMBeans: {}", domains);
         return domains.entrySet().stream()
-            .flatMap(domain -> ((JSONObject) domain.getValue()).keySet().stream()
-                .map(props -> domain.getKey() + ":" + props))
-            .collect(Collectors.toList());
+                .flatMap(domain ->
+                        ((JSONObject) domain.getValue()).keySet().stream().map(props -> domain.getKey() + ":" + props))
+                .collect(Collectors.toList());
     }
 
     @Override
@@ -161,14 +161,16 @@ public class InVmJolokiaService implements JolokiaService {
     }
 
     @Override
-    public Optional<Object> write(String mbean, String attr, Object value) throws EmptyResponseException, BadRequestException {
+    public Optional<Object> write(String mbean, String attr, Object value)
+            throws EmptyResponseException, BadRequestException {
         JSONObject response = requestHandler.handleWrite(mbean, attr, value);
         LOG.debug("write( {}, {}, {} ): {}", mbean, attr, value, response);
         return Optional.ofNullable(response.get("value"));
     }
 
     @Override
-    public Optional<Object> exec(String mbean, String op, Object... args) throws EmptyResponseException, BadRequestException {
+    public Optional<Object> exec(String mbean, String op, Object... args)
+            throws EmptyResponseException, BadRequestException {
         JSONObject response = requestHandler.handleExec(mbean, op, args);
         LOG.debug("exec( {}, {}, {} ): {}", mbean, op, args, response);
         return Optional.ofNullable(response.get("value"));

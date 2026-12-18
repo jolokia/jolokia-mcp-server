@@ -44,11 +44,11 @@ public class JolokiaClient implements JolokiaService {
 
     private Optional<HttpMethod> preferredHttpMethod = Optional.empty();
 
-    public JolokiaClient(@ConfigProperty(name = "jolokia.mcp.url", defaultValue = "http://localhost:8778/jolokia")
-                         String jolokiaUrl,
-                         @ConfigProperty(name = "jolokia.mcp.preferred-http-method")
-                         Optional<String> preferredHttpMethod) {
-        jolokiaClient = new org.jolokia.client.JolokiaClientBuilder().url(jolokiaUrl).build();
+    public JolokiaClient(
+            @ConfigProperty(name = "jolokia.mcp.url", defaultValue = "http://localhost:8778/jolokia") String jolokiaUrl,
+            @ConfigProperty(name = "jolokia.mcp.preferred-http-method") Optional<String> preferredHttpMethod) {
+        jolokiaClient =
+                new org.jolokia.client.JolokiaClientBuilder().url(jolokiaUrl).build();
         preferredHttpMethod.ifPresent(this::setPreferredHttpMethod);
     }
 
@@ -59,9 +59,9 @@ public class JolokiaClient implements JolokiaService {
 
         JSONObject domains = list(null);
         List<String> result = domains.entrySet().stream()
-            .flatMap(domain -> ((JSONObject) domain.getValue()).keySet().stream()
-                .map(props -> domain.getKey() + ":" + props))
-            .collect(Collectors.toList());
+                .flatMap(domain ->
+                        ((JSONObject) domain.getValue()).keySet().stream().map(props -> domain.getKey() + ":" + props))
+                .collect(Collectors.toList());
         mbeanListCache = new MBeanListCache(result);
         return result;
     }
@@ -101,14 +101,16 @@ public class JolokiaClient implements JolokiaService {
         return Optional.ofNullable(resp.getValue());
     }
 
-    public Optional<Object> write(String mbean, String attr, Object value) throws JolokiaException, MalformedObjectNameException {
+    public Optional<Object> write(String mbean, String attr, Object value)
+            throws JolokiaException, MalformedObjectNameException {
         JolokiaWriteRequest req = new JolokiaWriteRequest(mbean, attr, value);
         preferredHttpMethod.ifPresent(req::setPreferredHttpMethod);
         JolokiaWriteResponse resp = jolokiaClient.execute(req);
         return Optional.ofNullable(resp.getValue());
     }
 
-    public Optional<Object> exec(String mbean, String op, Object... args) throws JolokiaException, MalformedObjectNameException {
+    public Optional<Object> exec(String mbean, String op, Object... args)
+            throws JolokiaException, MalformedObjectNameException {
         JolokiaExecRequest req = new JolokiaExecRequest(mbean, op, args);
         preferredHttpMethod.ifPresent(req::setPreferredHttpMethod);
         JolokiaExecResponse resp = jolokiaClient.execute(req);
@@ -127,4 +129,3 @@ public class JolokiaClient implements JolokiaService {
         };
     }
 }
-

@@ -35,4 +35,3 @@ public interface JolokiaService {
 
     Optional<Object> exec(String mbean, String op, Object... args) throws Exception;
 }
-

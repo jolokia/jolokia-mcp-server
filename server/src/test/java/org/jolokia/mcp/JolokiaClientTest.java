@@ -81,7 +81,8 @@ class JolokiaClientTest {
         assertSame(stale, client.listMBeans());
 
         // An expired cache is discarded and the list is fetched from the agent again
-        client.mbeanListCache = new MBeanListCache(stale, System.currentTimeMillis() - MBeanListCache.CACHE_TTL_MILLIS - 1);
+        client.mbeanListCache =
+                new MBeanListCache(stale, System.currentTimeMillis() - MBeanListCache.CACHE_TTL_MILLIS - 1);
         var refreshed = client.listMBeans();
         assertTrue(refreshed.contains("java.lang:type=Memory"));
         assertFalse(refreshed.contains("stale:type=Dummy"));
@@ -132,19 +133,22 @@ class JolokiaClientTest {
     @Test
     void testConnectionFailure() throws Exception {
         // getFreePort() never returns the same port twice, so nothing is listening on this one
-        var client = new JolokiaClient("http://localhost:%s/jolokia".formatted(TestUtil.getFreePort()), Optional.empty());
+        var client =
+                new JolokiaClient("http://localhost:%s/jolokia".formatted(TestUtil.getFreePort()), Optional.empty());
         assertThrows(JolokiaException.class, client::listMBeans);
         assertThrows(JolokiaException.class, () -> client.read("java.lang:type=Memory", "Verbose"));
     }
 
     @Test
     void testRead() throws Exception {
-        assertNotNull(jolokiaClient.read("java.lang:type=OperatingSystem", "Name").orElse(null));
+        assertNotNull(
+                jolokiaClient.read("java.lang:type=OperatingSystem", "Name").orElse(null));
     }
 
     @Test
     void testWrite() throws Exception {
-        assertNotNull(jolokiaClient.write("java.lang:type=Memory", "Verbose", true).orElse(null));
+        assertNotNull(
+                jolokiaClient.write("java.lang:type=Memory", "Verbose", true).orElse(null));
     }
 
     @Test
@@ -159,17 +163,21 @@ class JolokiaClientTest {
 
         assertFalse(jolokiaClient.listMBeans().isEmpty());
         assertFalse(jolokiaClient.listOperations("java.lang:type=Memory").isEmpty());
-        assertNotNull(jolokiaClient.read("java.lang:type=OperatingSystem", "Name").orElse(null));
-        assertNotNull(jolokiaClient.write("java.lang:type=Memory", "Verbose", false).orElse(null));
+        assertNotNull(
+                jolokiaClient.read("java.lang:type=OperatingSystem", "Name").orElse(null));
+        assertNotNull(
+                jolokiaClient.write("java.lang:type=Memory", "Verbose", false).orElse(null));
         assertDoesNotThrow(() -> jolokiaClient.exec("java.lang:type=Memory", "gc"));
     }
 
     @Test
     void testPreferredHttpMethodFromConstructor() {
-        assertEquals(Optional.of(HttpMethod.POST),
-            new JolokiaClient("http://localhost/jolokia", Optional.of("post")).getPreferredHttpMethod());
-        assertEquals(Optional.empty(),
-            new JolokiaClient("http://localhost/jolokia", Optional.empty()).getPreferredHttpMethod());
+        assertEquals(
+                Optional.of(HttpMethod.POST),
+                new JolokiaClient("http://localhost/jolokia", Optional.of("post")).getPreferredHttpMethod());
+        assertEquals(
+                Optional.empty(),
+                new JolokiaClient("http://localhost/jolokia", Optional.empty()).getPreferredHttpMethod());
     }
 
     @ParameterizedTest
@@ -183,12 +191,11 @@ class JolokiaClientTest {
 
     static Stream<Arguments> providePreferredHttpMethodTestCases() {
         return Stream.of(
-            Arguments.of("DEFAULT", Optional.empty()),
-            Arguments.of("GET", Optional.of(HttpMethod.GET)),
-            Arguments.of("get", Optional.of(HttpMethod.GET)),
-            Arguments.of("POST", Optional.of(HttpMethod.POST)),
-            Arguments.of("post", Optional.of(HttpMethod.POST)),
-            Arguments.of("INVALID", Optional.empty())
-        );
+                Arguments.of("DEFAULT", Optional.empty()),
+                Arguments.of("GET", Optional.of(HttpMethod.GET)),
+                Arguments.of("get", Optional.of(HttpMethod.GET)),
+                Arguments.of("POST", Optional.of(HttpMethod.POST)),
+                Arguments.of("post", Optional.of(HttpMethod.POST)),
+                Arguments.of("INVALID", Optional.empty()));
     }
 }
