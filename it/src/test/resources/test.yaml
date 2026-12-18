@@ -1,0 +1,6 @@
+- route:
+    id: "test"
+    from:
+      uri: "timer:test?period=1000"
+      steps:
+        - log: "Hello Camel"

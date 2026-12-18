@@ -56,6 +56,7 @@
     <module>agent-jvm</module>
     <module>core</module>
     <module>server</module>
+    <module>it</module>
   </modules>
 
   <properties>
@@ -140,6 +141,11 @@
       <dependency>
         <groupId>io.quarkiverse.mcp</groupId>
         <artifactId>quarkus-mcp-server-http</artifactId>
+        <version>${quarkiverse-mcp.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.quarkiverse.mcp</groupId>
+        <artifactId>quarkus-mcp-server-test</artifactId>
         <version>${quarkiverse-mcp.version}</version>
       </dependency>
     </dependencies>
@@ -321,6 +327,12 @@
   </build>
 
   <profiles>
+    <profile>
+      <id>e2e</id>
+      <properties>
+        <skipITs>false</skipITs>
+      </properties>
+    </profile>
     <profile>
       <id>native</id>
       <activation>
