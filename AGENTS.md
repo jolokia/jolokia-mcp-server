@@ -37,6 +37,12 @@ Read these documents **only when the task requires it** — do not load them all
 # Build & install all modules
 mvn clean install
 
+# Format Java code (Spotless + palantir-java-format); the build fails if code is not formatted
+make format
+
+# Check formatting only
+make format-check
+
 # Launch MCP Inspector (requires npm)
 make mcp-inspector
 

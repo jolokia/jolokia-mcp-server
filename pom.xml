@@ -87,6 +87,7 @@
     <release-plugin.version>3.3.1</release-plugin.version>
     <shade-plugin.version>3.6.0</shade-plugin.version>
     <source-plugin.version>3.4.0</source-plugin.version>
+    <spotless-plugin.version>3.12.0</spotless-plugin.version>
     <surefire-plugin.version>3.6.1</surefire-plugin.version>
   </properties>
 
@@ -240,6 +241,26 @@
           </systemPropertyVariables>
         </configuration>
       </plugin>
+      <!-- Formatting -->
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <configuration>
+          <java>
+            <palantirJavaFormat />
+            <importOrder>
+              <order>java|javax|jakarta,,\#</order>
+            </importOrder>
+          </java>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
       <!-- Releasing -->
       <plugin>
         <artifactId>maven-release-plugin</artifactId>
@@ -280,6 +301,11 @@
         <plugin>
           <artifactId>maven-source-plugin</artifactId>
           <version>${source-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <version>${spotless-plugin.version}</version>
         </plugin>
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>

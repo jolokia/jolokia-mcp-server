@@ -3,6 +3,12 @@ DEV_VERSION = 0.6.3-SNAPSHOT
 RUNNER ?= $(shell pwd)/target/jolokia-mcp-${DEV_VERSION}-runner.jar
 ARCH ?= $(shell uname -m | sed -e 's/x86_64/amd64/' -e 's/aarch64/arm64/')
 
+format:
+	mvn spotless:apply
+
+format-check:
+	mvn spotless:check
+
 container-build:
 	mvn package -pl server -DskipTests -Dquarkus.container-image.build=true -Dquarkus.jib.platforms=linux/$(ARCH)
 
