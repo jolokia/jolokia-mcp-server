@@ -6,6 +6,7 @@ Guidelines for AI coding agents working on this repository.
 
 - Language: Java 17+
 - Build tool/Package manager: Maven
+- Formatter: Spotless (palantir-java-format); run `make format` before committing
 - Key dependencies: Jolokia, Quarkus, Quarkus MCP Server
 - Commit style: Conventional Commits (e.g., `feat:`, `fix:`, `chore:`, `docs:`, `ci:`)
 
