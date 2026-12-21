@@ -33,7 +33,21 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class JolokiaMcpServerIT {
 
     private static final String DEFAULT_BASE_URI = "http://localhost:8080";
+
+    /** The Camel context MBean (with the "State" attribute) of the sample Camel application. */
+    private static final String CAMEL_MBEAN = "org.apache.camel:context=test,type=context,name=\"test\"";
+
+    /** The MBean (with the "State" attribute) of the sample {@link App}. */
+    private static final String APP_MBEAN = App.MBEAN_NAME;
+
     private McpStreamableTestClient client;
+
+    /**
+     * The MBean under test, from which the tests read the "State" attribute.
+     * It is {@link #APP_MBEAN} if the target is the sample {@link App} (JVM agent),
+     * otherwise {@link #CAMEL_MBEAN} (standalone with the sample Camel application).
+     */
+    private String targetMBean;
 
     @BeforeEach
     void setUp() {
@@ -42,6 +56,14 @@ class JolokiaMcpServerIT {
                 .setBaseUri(URI.create(baseUri))
                 .build()
                 .connect();
+        client.when()
+                .toolsCall("listMBeans", Map.of(), response -> {
+                    var mbeans = response.content().stream()
+                            .map(c -> c.asText().text())
+                            .toList();
+                    targetMBean = mbeans.contains(APP_MBEAN) ? APP_MBEAN : CAMEL_MBEAN;
+                })
+                .thenAssertResults();
     }
 
     @AfterEach
@@ -75,7 +97,7 @@ class JolokiaMcpServerIT {
                             .map(c -> c.asText().text())
                             .toList();
                     assertTrue(mbeans.stream().anyMatch(name -> name.startsWith("java.lang:type=Runtime")));
-                    assertTrue(mbeans.stream().anyMatch(name -> name.startsWith("org.apache.camel")));
+                    assertTrue(mbeans.contains(targetMBean));
                 })
                 .toolsCall(
                         "readMBeanAttribute",
@@ -86,16 +108,10 @@ class JolokiaMcpServerIT {
                             assertFalse(response.isError());
                             assertTrue(response.firstContent().asText().text().contains("VM"));
                         })
-                .toolsCall(
-                        "readMBeanAttribute",
-                        Map.of(
-                                "mbean", "org.apache.camel:context=test,type=context,name=\"test\"",
-                                "attribute", "State"),
-                        response -> {
-                            assertFalse(response.isError());
-                            assertEquals(
-                                    "Started", response.firstContent().asText().text());
-                        })
+                .toolsCall("readMBeanAttribute", Map.of("mbean", targetMBean, "attribute", "State"), response -> {
+                    assertFalse(response.isError());
+                    assertEquals("Started", response.firstContent().asText().text());
+                })
                 .toolsCall("listMBeanAttributes", Map.of("mbean", "java.lang:type=Runtime"), response -> {
                     assertFalse(response.isError());
                     assertTrue(response.firstContent().asText().text().contains("VmName"));
