@@ -43,39 +43,14 @@ This MCP server connects to a single JVM at startup and provides the following f
 
 This MCP server provides 6 tools.
 
-- **listMBeans**
-  - List available MBeans from the JVM
-  - Output (`List<String>`): List of all MBean object names in the JVM
-- **listMBeanOperations**
-  - List available operations for a given MBean
-  - Inputs:
-    - `mbean` (`String`): MBean name
-  - Output (`String`): JSON-formatted definitions of all available operations for the given MBean
-- **listMBeanAttributes**
-  - List available attributes for a given MBean
-  - Inputs:
-    - `mbean` (`String`): MBean name
-  - Output (`String`): JSON-formatted definitions of all available attributes for the given MBean
-- **readMBeanAttribute**
-  - Read an attribute from a given MBean
-  - Inputs:
-    - `mbean` (`String`): MBean name
-    - `attribute` (`String`): Attribute name
-  - Output (`String`): String representation of the given attribute's value or "null"
-- **writeMBeanAttribute**
-  - Set the value to an attribute of a given MBean
-  - Inputs:
-    - `mbean` (`String`): MBean name
-    - `attribute` (`String`): Attribute name
-    - `value` (`Object`): Attribute value
-  - Output (`String`): String representation of the given attribute's previous value or "null"
-- **executeMBeanOperation**
-  - Execute an operation on a given MBean
-  - Inputs:
-    - `mbean` (`String`): MBean name
-    - `operation` (`String`): Operation name
-    - `args` (`Object[]`): Arguments
-  - Output (`String`): String representation of the return value of the operation or "null"
+| Tool | Description | Input / Output |
+| ---- | ----------- | --------------- |
+| listMBeans | List available MBeans from the JVM | **Output**<br>`List<String>`: List of all MBean object names in the JVM |
+| listMBeanOperations | List available operations for a given MBean | **Inputs**<br>`mbean` (`String`): MBean name<br>**Output**<br>`String`: JSON-formatted definitions of all available operations for the given MBean |
+| listMBeanAttributes | List available attributes for a given MBean | **Inputs**<br>`mbean` (`String`): MBean name<br>**Output**<br>`String`: JSON-formatted definitions of all available attributes for the given MBean |
+| readMBeanAttribute | Read an attribute from a given MBean | **Inputs**<br>`mbean` (`String`): MBean name<br>`attribute` (`String`): Attribute name<br>**Output**<br>`String`: String representation of the given attribute's value or "null" |
+| writeMBeanAttribute | Set the value to an attribute of a given MBean | **Inputs**<br>`mbean` (`String`): MBean name<br>`attribute` (`String`): Attribute name<br>`value` (`Object`): Attribute value<br>**Output**<br>`String`: String representation of the given attribute's previous value or "null" |
+| executeMBeanOperation | Execute an operation on a given MBean | **Inputs**<br>`mbean` (`String`): MBean name<br>`operation` (`String`): Operation name<br>`args` (`Object[]`): Arguments<br>**Output**<br>`String`: String representation of the return value of the operation or "null" |
 
 ## Jolokia Version Compatibility
 
